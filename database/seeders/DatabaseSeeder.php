@@ -1,25 +1,20 @@
 <?php
 
 namespace Database\Seeders;
+use App\Models\Agent;
+use App\Models\Equipement;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+       $agents = Agent::factory()->count(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+Equipement::factory()
+    ->count(30)
+    ->state(fn () => ['agent_id' => $agents->random()->id])
+    ->create();
     }
 }

@@ -61,7 +61,7 @@ class AgentController extends Controller
             'nom' => 'required|string|max:100',
             'prenom' => 'required|string|max:100',
             'email' => 'required|email|unique:agents,email,' . $agent->id,
-            'telephone' => 'required|numeric|max:30',
+            'telephone' => 'required|numeric',
             'poste' => 'nullable|string|max:100',
         ]);
 
